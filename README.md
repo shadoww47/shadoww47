@@ -6,13 +6,6 @@ I'm making <mark>FLOSS</mark> that is safe to use (Permissive): `Code licensed u
 
 Passionate about building **secure, automated, and highly resilient** internal systems.
 
-## Socials
-
-[![WebSite](https://img.shields.io/badge/WebSite-reyanshchauhan.ccwu.cc-181717?style=flat-square&logo=github&logoColor=white)](https://reyanshchauhan.ccwu.cc/)
-[![X](https://img.shields.io/badge/X-%40shadoww47__-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/shadoww47_)
-[![Instagram](https://img.shields.io/badge/Instagram-%40ireyansh_-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/ireyansh_)
-[![Discord](https://img.shields.io/badge/Discord-reyansh-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.com/users/1509850988788322304)
-
 # Stack
 
 I work across several languages and platforms, choosing the tools that fit each project. These badges reflect technologies used across my public repositories.
