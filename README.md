@@ -1,202 +1,284 @@
+<div align="center">
+
 # Codeo
 
-**Codeo** is a cross-platform AI coding agent for Android and desktop computers.
+**A workspace-native AI coding agent for Android and desktop.**
 
-It combines a Rust-powered terminal engine with native Android and desktop experiences, plus a shared React interface. The agent can read and modify project files, run tools and commands, inspect application packages, and work with AI skills, plugins, MCP servers, and reusable projects.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
+[![Kotlin](https://img.shields.io/badge/Android-Kotlin-purple.svg)](https://kotlinlang.org/)
 
-## Platforms
+Codeo brings an interactive AI engineering assistant to your terminal, phone, and desktop.
 
-| Platform | Implementation | Main features |
+</div>
+
+## Overview
+
+Codeo is a cross-platform AI coding environment built around project context. It can hold conversations, inspect source files, execute approved actions, apply code changes, run analysis tools, and work across a structured set of projects.
+
+The project consists of:
+
+- A Rust command-line and terminal engine
+- A Kotlin and Jetpack Compose Android application
+- A Tauri desktop shell
+- A shared React and TypeScript interface
+- Python, Lua, binary analysis, and reverse-engineering utilities
+- An extensible skill and tool system
+
+## Capabilities
+
+### AI-assisted development
+
+- Streamed, interactive responses
+- Project-aware prompts and persistent memory
+- Model and provider profiles
+- OpenAI-compatible API support
+- Automatic retry and recovery workflows
+- Usage estimation and conversation limits
+- Plan-and-review mode for privileged work
+
+### Engineering workflows
+
+- Read, search, create, edit, and attach project files
+- Inspect APK, DEX, ELF, ZIP, Lua, and manifest structures
+- Scan source for secrets and suspicious patterns
+- Format and clean Lua code
+- Compare outputs and generated reports
+- Export conversations and analysis results
+- Open or copy files into the platform shell
+
+### Extensibility
+
+Codeo supports:
+
+- Skills in `SKILL.md` or Markdown format
+- Reusable macros and slash commands
+- Plugins with hooks and tool integrations
+- MCP servers using standard JSON configuration
+- Project-specific instructions in `CODEO.md`
+- Custom provider presets and local model configurations
+
+## Supported surfaces
+
+| Surface | Technology | Typical use |
 | --- | --- | --- |
-| Android | Kotlin, Jetpack Compose | Chat, Code, Terminal, Build, projects, file sharing, voice dictation, previews, and saved chats |
-| Desktop | Rust, Tauri, React, TypeScript | Native desktop window for chat and agent workflows on Windows, Linux, and macOS |
-| Terminal | Rust CLI and TUI | Interactive project-focused chat, slash commands, streamed responses, and direct tool usage |
-| Web UI | React, TypeScript, Vite | Shared interface used by desktop and Android preview surfaces |
+| Terminal | Rust | Fast project work from Linux, macOS, Windows, or Termux |
+| Android | Kotlin, Jetpack Compose, Termux | Mobile chat, terminal commands, previews, and file sharing |
+| Desktop | Rust, Tauri, React, TypeScript | Native chat and agent workflows on Windows, Linux, and macOS |
+| Shared web UI | React, TypeScript, Vite | Embedded previews and desktop interface components |
 
-## Highlights
+## Architecture
 
-- AI chat for coding, analysis, debugging, and project work
-- Project-aware conversations with persistent memory
-- Configurable model providers and API profiles
-- Permission prompts for commands, file writes, downloads, plugins, and setup changes
-- Streaming responses with retries and automatic recovery
-- Skills, plugins, MCP servers, hooks, macros, and custom commands
-- Chat search, saved conversations, notes, exports, and usage tracking
-- File browser, code viewer, syntax highlighting, and in-chat file attachments
-- Project templates and reusable project instructions
-- APK and DEX inspection tools
-- Lua formatting, cleaning, strings, deobfuscation, and cryptography helpers
-- Secret scanning and manifest analysis
-- Markdown rendering and HTML export
-- Local and private workflow support through configurable providers
+```text
+codeo/
+├── src/          Rust engine, terminal UI, AI bridge, tools, and inspectors
+├── ai/           Python agent and runtime integration
+├── android/      Android application and Gradle configuration
+├── web/          React, TypeScript, and Vite interface
+├── desktop/      Tauri desktop integration and resources
+├── skills/       Bundled and imported agent skills
+├── examples/     Configuration and provider examples
+├── tools/        Setup and platform maintenance utilities
+└── installer/    Packaging and installer assets
+```
 
-## Repository layout
+### Rust engine
 
-| Path | Purpose |
-| --- | --- |
-| `src/` | Core Rust engine, CLI, terminal UI, AI bridge, tools, and analysis modules |
-| `android/` | Kotlin and Jetpack Compose Android application |
-| `web/` | Shared React, TypeScript, and Vite interface |
-| `desktop/` | Tauri desktop integration and application resources |
-| `ai/` | AI runtime and agent-related assets |
-| `skills/` | Bundled reusable agent skills |
-| `tools/` | Platform setup and maintenance scripts |
-| `examples/` | Example configurations and usage samples |
-| `installer/` | Platform installer assets |
-| `assets/` | Images and packaged project resources |
+The core engine provides chat, provider configuration, tool execution, project state, file operations, package analysis, and terminal interaction. It is exposed both as a library and as the `kryptx` executable.
 
-## Requirements
+### Android application
 
-- **Rust:** 1.75 or newer is recommended for building the engine
-- **Node.js and npm:** required for web and Tauri development
-- **Android:** Android Studio or Gradle with a configured Android SDK
-- **Desktop:** Rust, Node.js, and platform-specific Tauri dependencies
+The Android app presents chat and engineering workflows using Jetpack Compose. Commands and Python execution run through the Termux environment, while binary and static analysis modules remain available directly from the native app.
 
-An AI provider and API key are usually required for hosted models. Codeo can also be configured for compatible OpenAI-style endpoints and local model providers.
+### Desktop application
 
-## Build and run
+The desktop client uses Tauri for native window integration and a React interface for chat, files, settings, previews, and project management.
 
-### Terminal engine
+## Getting started
 
-Build and run the Rust CLI:
+### Prerequisites
+
+Install the tools required for the target platform:
+
+- Rust and Cargo
+- Node.js and npm
+- Android Studio and an Android SDK, for Android builds
+- Platform-specific Tauri dependencies, for desktop builds
+
+A provider API key or a compatible local model endpoint is required for hosted AI responses.
+
+### Clone
 
 ```bash
+git clone https://github.com/shadoww47/codeo.git
+cd codeo
+```
+
+### Build the terminal engine
+
+```bash
+cargo test --lib
 cargo build --release --bin kryptx
+```
+
+Run it:
+
+```bash
 cargo run --release --bin kryptx
 ```
 
-Build with the embedded Python feature:
+### Build with embedded Python
 
 ```bash
 cargo build --release --features embedded-python --bin kryptx
 ```
 
-Run tests:
+On Android, Python tooling is provisioned through Termux rather than embedded in the APK.
 
-```bash
-cargo test --lib
-```
-
-### Android app
-
-```bash
-cd android
-gradle assembleRelease
-```
-
-The generated APK will be under the Android module's `build/outputs/apk/release/` directory.
-
-### Desktop app
-
-Install the web dependencies and build the UI:
+### Build the web interface
 
 ```bash
 npm --prefix web install
 npm --prefix web run build
 ```
 
-Then build the desktop application:
-
-```bash
-cargo build --release --features desktop,embedded-python --bin kryptx-gui --bin kryptx
-```
-
-For desktop development:
+Start the development server:
 
 ```bash
 npm --prefix web run dev
 ```
 
-## First run
+### Build the Android app
 
-On first launch, Codeo may ask you to configure an AI provider and add a model or API key.
-
-Supported setup styles include:
-
-- OpenAI-compatible hosted providers
-- NVIDIA and Groq presets
-- OpenRouter
-- Compatible local providers such as Ollama or LM Studio
-- Custom provider endpoints and model profiles
-
-API keys are stored locally and can be imported or exported through the application settings.
-
-## Terminal commands
-
-Codeo provides an interactive terminal chat and a set of slash commands for common actions.
-
-Examples:
-
-```text
-/help
-/models
-/providers
-/keys
-/project
-/files
-/search
-/skills
-/plugins
-/mcp
-/plan
-/resume
-/notes
-/export
-/usage
-/status
-/exit
+```bash
+cd android
+gradle assembleRelease
 ```
 
-Command availability may differ between the terminal, Android, and desktop interfaces.
+The resulting APK is written beneath the Android module's release output directory.
+
+## Configuration
+
+Codeo stores local configuration, chat history, profiles, and generated settings outside the source tree.
+
+A typical setup includes:
+
+1. Selecting a model provider.
+2. Adding an API key or local endpoint.
+3. Selecting a default model.
+4. Reviewing permission behavior.
+5. Optionally adding project instructions and trusted plugins.
+
+Example provider configuration templates are available in `examples/`.
 
 ## Project instructions
 
-Codeo can read a `CODEO.md` file from a project root. Use it to document:
+Place a `CODEO.md` file in a project root to give Codeo repository-specific context.
 
-- Build and test commands
-- Repository conventions
-- Architecture constraints
-- File ownership or generated-file rules
-- Preferred libraries and coding style
-- Tasks that require explicit approval
+A useful instructions file defines:
 
-Project instructions are loaded as part of the agent context.
+- Setup and build commands
+- Test and lint procedures
+- Directory responsibilities
+- Architectural constraints
+- Formatting conventions
+- Generated or protected files
+- Required approval steps
 
-## Safety
+Codeo reads project instructions at the beginning of a session and combines them with the active conversation and workspace state.
 
-Codeo can execute commands and modify files. Review tool permissions carefully, especially for:
+## Interactive commands
+
+The terminal interface is usable directly by typing natural language. Slash commands are available for repeatable actions.
+
+| Command | Purpose |
+| --- | --- |
+| `/help` | Show available commands |
+| `/models` | List or switch models |
+| `/providers` | Configure providers |
+| `/keys` | Manage API credentials |
+| `/project` | View or select project context |
+| `/files` | Browse project files |
+| `/search` | Search within the workspace |
+| `/skills` | Manage skills |
+| `/plugins` | Install or remove plugins |
+| `/mcp` | Manage MCP servers |
+| `/plan` | Start or review plan mode |
+| `/usage` | View usage estimates |
+| `/resume` | Continue a saved chat |
+| `/export` | Export chat or analysis output |
+| `/exit` | Leave the terminal session |
+
+Availability depends on the active platform and feature set.
+
+## Safety and permissions
+
+Codeo is designed to operate on real files and run real tools. Sensitive actions should remain under explicit control.
+
+Review permission prompts for:
 
 - Shell commands
-- File writes and deletions
+- File creation and deletion
 - Downloads and package installation
-- MCP tools and plugins
+- External plugins and MCP servers
 - Project hooks and custom commands
+- API keys and credential exports
 
-Use project trust controls before enabling tools or hooks from an unfamiliar repository.
+Only enable projects and extensions that come from trusted sources.
 
-## Documentation
+## Testing
 
-Additional repository documents:
+Run the core Rust test suite:
+
+```bash
+cargo test --lib
+```
+
+Build the web interface:
+
+```bash
+npm --prefix web install
+npm --prefix web run build
+```
+
+Android module checks run through Gradle:
+
+```bash
+cd android
+gradle test
+```
+
+When changing shared behavior, test the Rust engine and every platform that consumes it.
+
+## Contributing
+
+Contributions should be small, reproducible, and scoped to one behavior.
+
+1. Fork the repository.
+2. Create a feature or fix branch.
+3. Follow the existing language and module conventions.
+4. Add or update tests.
+5. Run the relevant build and test commands.
+6. Open a pull request with a clear description and verification steps.
+
+Never commit:
+
+- API keys or provider credentials
+- Android signing keys or passwords
+- Private chat exports
+- Generated local settings
+- Device-specific configuration
+
+## Policies
 
 - [Terms of Service](TERMS_OF_SERVICE.md)
 - [Privacy Policy](PRIVACY_POLICY.md)
 - [Security Policy](SECURITY.md)
 
-## Contributing
-
-Contributions are welcome.
-
-Before submitting changes:
-
-1. Create a focused branch for the change.
-2. Run the relevant Rust, Android, and web checks.
-3. Test changes on the smallest affected platform set.
-4. Do not commit API keys, signing passwords, keystores, private data, or generated credentials.
-
 ## License
 
-This project is distributed under the terms of the MIT License.
+Codeo is released under the [MIT License](LICENSE).
 
-## Author
+## Maintainer
 
-Maintained by [shadoww47](https://github.com/shadoww47).
+Created and maintained by [shadoww47](https://github.com/shadoww47).
